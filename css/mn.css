@@ -1,0 +1,160 @@
+:root {
+    --bg-colot: #ffffff;
+    --text-color: #000000;
+}
+* {
+    box-sizing: border-box;
+}
+.dark {
+    --bg-colot: #000000;
+    --text-color: #ffffff;
+}
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--bg-colot);
+    color: var(--text-color);
+}
+.words {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+h2 {
+    margin: 40px 5px;
+    font-weight: bold;
+    font-size: 28px;
+    position: relative;
+    width: fit-content;
+    -webkit-text-fill-color: white;
+    -webkit-text-stroke: 1px #ddd;
+}
+h2::before {
+    content: attr(data-list);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    overflow: hidden;
+    animation: movel 2s infinite ease-in-out;
+}
+h2:nth-child(1)::before {
+    -webkit-text-fill-color: #ff5722;
+}
+h2:nth-child(2)::before {
+    -webkit-text-fill-color: #1aed1a;
+}
+h2:nth-child(3)::before {
+    -webkit-text-fill-color: #0f7db7;
+}
+@keyframes movel {
+    100% {
+        width: 100%;
+    }
+}
+h2 span:nth-child(1) {
+    color: #f44336;
+}
+h2 span:nth-child(2) {
+    color: blue;
+}
+h2 span:nth-child(3) {
+    color: indigo;
+}
+.container {
+    width: 500px;
+    margin: 0 auto;
+}
+@media (max-width: 550px) {
+    .container {
+        max-width: 100%;
+    }
+    .delall,
+    input[type='submit'] {
+        font-size: 8px;
+    }
+}
+.form {
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    padding: 20px;
+    background-color: #eee;
+} 
+input[type='text'] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+input[type='text']:focus {
+    outline: none;
+}
+input[type='submit'] {
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+    margin-left: 10px;
+    background-color: #f44336;
+}
+.delall {
+    margin-left: 10px;
+    padding: 10px;
+    border-radius: 6px;
+    color: var(--text-color);
+    border: none;
+    background-color: green;
+    cursor: pointer;
+}
+.tasks {
+    background-color: #eee;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+.tasks .task {
+    background-color: var(--bg-colot);
+    padding: 10px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: .3s linear;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    color: var(--text-color);
+}
+.tasks .task:not(:last-child) {
+    margin-bottom: 15px;
+}
+.tasks .task:hover {
+    background-color: #00000084;
+}
+.tasks .task.done {
+    opacity: .5;
+}
+.tasks .task span {
+    font-weight: bold;
+    font-size: 10px;
+    background-color: red;
+    color: var(--text-color);
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* dark Mode */
+.fa-moon {
+    top: 5px;
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+.fa-moon[aria-pressed='true'] {
+    color: blue;
+}
